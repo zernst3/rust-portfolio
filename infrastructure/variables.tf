@@ -33,10 +33,10 @@ variable "container_image" {
   default     = "mcr.microsoft.com/azuredocs/containerapps-helloworld:latest"
 }
 
-variable "mailgun_api_key" {
-  description = "Mailgun API key. Provide via `export TF_VAR_mailgun_api_key=...`; never commit it. Stored in Key Vault."
+variable "mailgun_api_key_secret_id" {
+  description = "Versionless id of mailgun-api-key in the shared vault (shared-infra repo output mailgun_api_key_secret_id). The container always reads its latest version."
   type        = string
-  sensitive   = true
+  default     = "https://kvsharedupp3t9.vault.azure.net/secrets/mailgun-api-key"
 }
 
 variable "mailgun_domain" {
@@ -47,11 +47,13 @@ variable "mailgun_domain" {
 variable "cpu" {
   description = "vCPU per replica (must pair with a valid memory value)."
   type        = number
-  default     = 0.5
+  # 0.25 vCPU / 0.5 GiB: the site peaks near 94 MiB and under 1% of a vCPU
+  # (Azure Monitor, 2026-12-09). Half the always-on cost of 0.5 / 1Gi.
+  default = 0.25
 }
 
 variable "memory" {
   description = "Memory per replica (valid pair for the cpu value)."
   type        = string
-  default     = "1Gi"
+  default     = "0.5Gi"
 }

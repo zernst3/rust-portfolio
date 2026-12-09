@@ -82,12 +82,9 @@ resource "azurerm_key_vault" "main" {
   tags                       = local.tags
 }
 
-resource "azurerm_key_vault_secret" "mailgun" {
-  name         = "mailgun-api-key"
-  value        = var.mailgun_api_key
-  key_vault_id = azurerm_key_vault.main.id
-  depends_on   = [azurerm_role_assignment.kv_deployer]
-}
+# The Mailgun API key is no longer stored here: it lives once in the shared
+# vault (shared-infra repo), which grants this app's identity Key Vault Secrets
+# User, so rotating it there covers every app.
 
 # ── Container Apps environment + app ─────────────────────────────────────────
 resource "azurerm_container_app_environment" "main" {
@@ -113,11 +110,11 @@ resource "azurerm_container_app" "main" {
   # Image is pulled from a PUBLIC ghcr.io package — public images need no
   # registry credentials, so there is no registry{} block.
 
-  # Mailgun API key sourced from Key Vault via the managed identity (never raw).
+  # Mailgun API key read from the shared vault via the managed identity (never raw).
   secret {
     name                = "mailgun-api-key"
     identity            = azurerm_user_assigned_identity.app.id
-    key_vault_secret_id = azurerm_key_vault_secret.mailgun.versionless_id
+    key_vault_secret_id = var.mailgun_api_key_secret_id
   }
 
   ingress {

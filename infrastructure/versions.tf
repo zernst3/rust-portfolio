@@ -30,7 +30,13 @@ provider "azurerm" {
   # only the providers we actually use, via az CLI (see docs/DEPLOYMENT.md).
   # Microsoft.Resources and Microsoft.Authorization are always registered.
   resource_provider_registrations = "none"
-  features {}
+  features {
+    key_vault {
+      # Removing a secret from this config soft-deletes it (recoverable for
+      # the vault's retention period) instead of purging it for good.
+      purge_soft_deleted_secrets_on_destroy = false
+    }
+  }
 }
 
 provider "random" {}

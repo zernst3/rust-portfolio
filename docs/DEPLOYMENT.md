@@ -13,7 +13,7 @@ az acr build  ──►  Azure Container Registry  ──►  az containerapp up
                                                         ▼
                                             Azure Container App (ingress :8080)
                                               ├─ image pulled via managed identity
-                                              └─ MAILGUN_API_KEY from Key Vault
+                                              └─ MAILGUN_API_KEY from the shared Key Vault
 ```
 
 What gets created (Terraform, `infrastructure/`): resource group, Log Analytics
@@ -114,7 +114,7 @@ Then provision:
 cd infrastructure
 cp terraform.tfvars.example terraform.tfvars   # set mailgun_domain, project, etc.
 
-export TF_VAR_mailgun_api_key="key-xxxxxxxxxxxxxxxxxxxx"   # never commit this
+# The Mailgun key lives in the shared vault (shared-infra repo); rotate it there.
 terraform init
 terraform apply
 ```

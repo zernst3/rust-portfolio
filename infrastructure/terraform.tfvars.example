@@ -9,9 +9,8 @@ resource_group_name = "MyPortfolioSite"
 # Mailgun sending domain (not secret).
 mailgun_domain = "mg.zachary-ernst.dev"
 
-# Mailgun API key — DO NOT put it here. Provide it as an environment variable:
-#   export TF_VAR_mailgun_api_key="key-xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx"
-# mailgun_api_key = "..."   # leave commented; set via TF_VAR_ instead
+# Mailgun API key: not set here. The app reads mailgun-api-key from the shared
+# vault (shared-infra repo); mailgun_api_key_secret_id defaults to its id.
 
 # container_image: leave at the default placeholder. The GitHub Actions deploy
 # pushes the real image to ACR and points the app at it.

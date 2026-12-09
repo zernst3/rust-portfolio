@@ -25,6 +25,6 @@ output "custom_domain_verification_id" {
 }
 
 output "key_vault_name" {
-  description = "Key Vault holding the Mailgun secret."
+  description = "The app's own Key Vault (the Mailgun key now lives in the shared vault)."
   value       = azurerm_key_vault.main.name
 }
